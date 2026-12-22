@@ -16,23 +16,24 @@ namespace Geonorge.Validator.Web.Controllers
             _proxyHttpClient = proxyHttpClient;
         }
 
-        [HttpGet]
-        [ResponseCache(VaryByQueryKeys = new[] { "url" }, Duration = 86400)]
-        public async Task<IActionResult> Get(string url)
-        {
-            try
-            {
-                return await _proxyHttpClient.GetAsync(url);
-            }
-            catch (Exception exception)
-            {
-                var result = HandleException(exception);
+        //Todo stram inn endepunkt/skriv om eller fjern.
+        //[HttpGet]
+        //[ResponseCache(VaryByQueryKeys = new[] { "url" }, Duration = 86400)]
+        //public async Task<IActionResult> Get(string url)
+        //{
+        //    try
+        //    {
+        //        return await _proxyHttpClient.GetAsync(url);
+        //    }
+        //    catch (Exception exception)
+        //    {
+        //        var result = HandleException(exception);
 
-                if (result != null)
-                    return result;
+        //        if (result != null)
+        //            return result;
 
-                throw;
-            }
-        }
+        //        throw;
+        //    }
+        //}
     }
 }
